@@ -63,8 +63,8 @@ $icones = [
                 </div>
             </div>
             <div class="col-lg-6 text-center mt-4 mt-lg-0">
-                <div style="font-size:11rem;line-height:1;filter:drop-shadow(0 10px 30px rgba(194,24,91,0.25));">
-                    💄
+                <div class="hero-img-wrap">
+                    <img src="images/hero-model.jpg" alt="Make-Up Store" class="hero-model-img">
                 </div>
             </div>
         </div>
@@ -129,7 +129,7 @@ $icones = [
                         <h6 class="product-name"><?= htmlspecialchars($p['nom']) ?></h6>
                         <div class="stars mb-1">★★★★★</div>
                         <div class="d-flex align-items-center justify-content-between mt-auto">
-                            <span class="product-price"><?= number_format($p['prix'], 2, ',', ' ') ?> €</span>
+                            <span class="product-price"><?= number_format($p['prix'], 2, ',', ' ') ?> dt</span>
                             <a href="panier.php?action=ajouter&id=<?= $p['id'] ?>" class="btn btn-pink btn-sm px-3">
                                 <i class="bi bi-bag-plus"></i>
                             </a>
@@ -151,7 +151,7 @@ $icones = [
                     <div style="font-size:2.5rem;">🚚</div>
                     <div>
                         <div class="fw-bold">Livraison rapide</div>
-                        <small class="text-muted">Gratuite dès 50€</small>
+                        <small class="text-muted">Gratuite dès 50dt</small>
                     </div>
                 </div>
             </div>

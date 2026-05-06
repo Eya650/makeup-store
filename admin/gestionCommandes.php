@@ -37,7 +37,7 @@ $stats     = $commande->statsCommandes();
     <!-- Sidebar -->
     <div class="admin-sidebar">
         <div class="admin-brand">
-            <div style="font-size:1.8rem;">💄</div>
+            <div style="font-size:1.8rem;"></div>
             <div class="text-white fw-bold" style="font-family:'Playfair Display',serif;">Admin Panel</div>
         </div>
         <nav class="admin-nav nav flex-column mt-2">
@@ -70,7 +70,7 @@ $stats     = $commande->statsCommandes();
             <div class="col-sm-3">
                 <div class="stat-card" style="border-left-color:#4caf50;">
                     <div class="stat-label">CA Total</div>
-                    <div class="stat-number" style="color:#4caf50;font-size:1.4rem;"><?= number_format($stats['chiffre_affaires'] ?? 0, 0, ',', ' ') ?> €</div>
+                    <div class="stat-number" style="color:#4caf50;font-size:1.4rem;"><?= number_format($stats['chiffre_affaires'] ?? 0, 0, ',', ' ') ?> dt</div>
                 </div>
             </div>
             <div class="col-sm-3">
@@ -107,14 +107,17 @@ $stats     = $commande->statsCommandes();
                         $hasRows = false;
                         while ($cmd = $commandes->fetch(PDO::FETCH_ASSOC)):
                         $hasRows = true;
-                        $badgeClass = match($cmd['statut']) {
-                            'en attente' => 'statut-attente',
-                            'confirmée'  => 'statut-confirme',
-                            'expédiée'   => 'statut-expedie',
-                            'livrée'     => 'statut-livre',
-                            'annulée'    => 'statut-annule',
-                            default      => 'statut-attente'
-                        };
+                        if ($cmd['statut'] == 'en attente') {
+                            $badgeClass = 'statut-attente';
+                        } elseif ($cmd['statut'] == 'confirmée') {
+                            $badgeClass = 'statut-confirme';
+                        } elseif ($cmd['statut'] == 'livrée') {
+                            $badgeClass = 'statut-livre';
+                        } elseif ($cmd['statut'] == 'annulée') {
+                            $badgeClass = 'statut-annule';
+                        } else {
+                            $badgeClass = 'statut-attente';
+                        }
                         ?>
                         <tr>
                             <td class="px-4 py-3 fw-bold">#<?= $cmd['id'] ?></td>
@@ -122,7 +125,7 @@ $stats     = $commande->statsCommandes();
                                 <div class="fw-semibold"><?= htmlspecialchars($cmd['prenom'] . ' ' . $cmd['nom']) ?></div>
                                 <div class="text-muted small"><?= htmlspecialchars($cmd['email']) ?></div>
                             </td>
-                            <td class="py-3 fw-bold" style="color:#c2185b;"><?= number_format($cmd['total'], 2, ',', ' ') ?> €</td>
+                            <td class="py-3 fw-bold" style="color:#c2185b;"><?= number_format($cmd['total'], 2, ',', ' ') ?> dt</td>
                             <td class="py-3">
                                 <div class="text-muted small" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                                     <?= htmlspecialchars($cmd['adresse_livraison']) ?>

@@ -65,11 +65,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['changer_mdp']))
         <!-- ── Carte avatar ──────────────────────────────────── -->
         <div class="col-lg-3">
             <div class="bg-white rounded-4 shadow-sm p-4 text-center">
-                <div class="mb-3" style="font-size:5rem;">👩</div>
+                <div class="mb-3" style="font-size:5rem;"></div>
                 <h5 class="fw-bold mb-1"><?= htmlspecialchars($u['prenom'] . ' ' . $u['nom']) ?></h5>
                 <p class="text-muted small mb-3"><?= htmlspecialchars($u['email']) ?></p>
                 <span class="badge px-3 py-2 <?= $u['role'] === 'admin' ? 'bg-danger' : 'bg-pink-pale text-pink' ?>">
-                    <?= $u['role'] === 'admin' ? '👑 Admin' : '💄 Cliente' ?>
+                    <?= $u['role'] === 'admin' ? '👑 Admin' : ' Cliente' ?>
                 </span>
                 <hr class="my-3">
                 <p class="text-muted small mb-1"><i class="bi bi-calendar me-1"></i>Membre depuis</p>

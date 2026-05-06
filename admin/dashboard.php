@@ -31,7 +31,7 @@ $dernieresCommandes = $commande->toutesLesCommandes();
     <!-- ── Sidebar ─────────────────────────────────────────── -->
     <div class="admin-sidebar">
         <div class="admin-brand">
-            <div style="font-size:1.8rem;">💄</div>
+            <div style="font-size:1.8rem;"></div>
             <div class="text-white fw-bold" style="font-family:'Playfair Display',serif;">Admin Panel</div>
             <div class="small text-muted"><?= htmlspecialchars($_SESSION['prenom'] . ' ' . $_SESSION['nom']) ?></div>
         </div>
@@ -70,7 +70,7 @@ $dernieresCommandes = $commande->toutesLesCommandes();
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
                             <div class="stat-label">Chiffre d'affaires</div>
-                            <div class="stat-number" style="color:#4caf50;"><?= number_format($stats['chiffre_affaires'] ?? 0, 2, ',', ' ') ?> €</div>
+                            <div class="stat-number" style="color:#4caf50;"><?= number_format($stats['chiffre_affaires'] ?? 0, 2, ',', ' ') ?> dt</div>
                         </div>
                         <div style="font-size:2.5rem;">💰</div>
                     </div>
@@ -94,7 +94,7 @@ $dernieresCommandes = $commande->toutesLesCommandes();
                             <div class="stat-label">Produits</div>
                             <div class="stat-number" style="color:#9c27b0;"><?= $nbProds ?></div>
                         </div>
-                        <div style="font-size:2.5rem;">💄</div>
+                        <div style="font-size:2.5rem;"></div>
                     </div>
                 </div>
             </div>
@@ -161,7 +161,7 @@ $dernieresCommandes = $commande->toutesLesCommandes();
                         <tr>
                             <td class="px-4 py-3">#<?= $cmd['id'] ?></td>
                             <td class="py-3"><?= htmlspecialchars($cmd['prenom'] . ' ' . $cmd['nom']) ?></td>
-                            <td class="py-3 fw-semibold"><?= number_format($cmd['total'], 2, ',', ' ') ?> €</td>
+                            <td class="py-3 fw-semibold"><?= number_format($cmd['total'], 2, ',', ' ') ?> dt</td>
                             <td class="py-3"><span class="badge-statut <?= $badgeClass ?>"><?= ucfirst($cmd['statut']) ?></span></td>
                             <td class="py-3 text-muted small"><?= date('d/m/Y', strtotime($cmd['created_at'])) ?></td>
                         </tr>

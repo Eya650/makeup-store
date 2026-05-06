@@ -1,4 +1,7 @@
 <?php
+$base = '/makeup-store/';
+?>
+<?php
 // ============================================================
 //  includes/header.php  –  En-tête commune à toutes les pages
 // ============================================================
@@ -10,7 +13,7 @@ $base = (strpos($_SERVER['PHP_SELF'], '/admin/') !== false) ? '../' : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💄 Make-Up Store</title>
+    <title> Make-Up Store</title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">

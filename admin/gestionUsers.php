@@ -32,7 +32,7 @@ $users = $user->listeUsers();
     <!-- Sidebar -->
     <div class="admin-sidebar">
         <div class="admin-brand">
-            <div style="font-size:1.8rem;">💄</div>
+            <div style="font-size:1.8rem;"></div>
             <div class="text-white fw-bold" style="font-family:'Playfair Display',serif;">Admin Panel</div>
         </div>
         <nav class="admin-nav nav flex-column mt-2">
@@ -102,7 +102,7 @@ $users = $user->listeUsers();
                                 <?php if ($u['role'] === 'admin'): ?>
                                     <span class="badge px-3 py-2" style="background:#fde4ec;color:#c2185b;font-size:.8rem;">👑 Admin</span>
                                 <?php else: ?>
-                                    <span class="badge px-3 py-2" style="background:#e8f5e9;color:#388e3c;font-size:.8rem;">💄 Client</span>
+                                    <span class="badge px-3 py-2" style="background:#e8f5e9;color:#388e3c;font-size:.8rem;"> Client</span>
                                 <?php endif; ?>
                             </td>
                             <td class="py-3 small text-muted"><?= date('d/m/Y', strtotime($u['created_at'])) ?></td>

@@ -75,13 +75,13 @@ $mesCommandes = $commande->commandesByUser($_SESSION['user_id']);
                     <?php foreach ($_SESSION['panier'] as $item): ?>
                     <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                         <span class="small"><?= htmlspecialchars($item['nom']) ?> × <?= $item['quantite'] ?></span>
-                        <span class="fw-semibold small"><?= number_format($item['prix'] * $item['quantite'], 2, ',', ' ') ?> €</span>
+                        <span class="fw-semibold small"><?= number_format($item['prix'] * $item['quantite'], 2, ',', ' ') ?> dt</span>
                     </div>
                     <?php endforeach; ?>
                     <div class="d-flex justify-content-between pt-3 fw-bold">
                         <span>Total</span>
                         <span style="color:var(--pink-dark);font-size:1.1rem;">
-                            <?= number_format(totalPanier() + (totalPanier() < 50 ? 4.99 : 0), 2, ',', ' ') ?> €
+                            <?= number_format(totalPanier() + (totalPanier() < 50 ? 4.99 : 0), 2, ',', ' ') ?> dt
                         </span>
                     </div>
                 </div>
@@ -123,17 +123,19 @@ $mesCommandes = $commande->commandesByUser($_SESSION['user_id']);
             <?php $cmd = $mesCommandes->fetch(PDO::FETCH_ASSOC); ?>
             <?php if ($cmd): ?>
             <div class="d-flex flex-column gap-3">
-                <?php do: ?>
                 <?php
                 $statut = $cmd['statut'];
-                $badgeClass = match($statut) {
-                    'en attente' => 'statut-attente',
-                    'confirmée'  => 'statut-confirme',
-                    'expédiée'   => 'statut-expedie',
-                    'livrée'     => 'statut-livre',
-                    'annulée'    => 'statut-annule',
-                    default      => 'statut-attente'
-                };
+                if ($cmd['statut'] == 'en attente') {
+                    $badgeClass = 'statut-attente';
+                } elseif ($cmd['statut'] == 'confirmée') {
+                    $badgeClass = 'statut-confirme';
+                } elseif ($cmd['statut'] == 'livrée') {
+                    $badgeClass = 'statut-livre';
+                } elseif ($cmd['statut'] == 'annulée') {
+                    $badgeClass = 'statut-annule';
+                } else {
+                    $badgeClass = 'statut-attente';
+                }
                 ?>
                 <div class="bg-white rounded-4 shadow-sm p-4">
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
@@ -152,7 +154,7 @@ $mesCommandes = $commande->commandesByUser($_SESSION['user_id']);
                             <small class="text-muted"><?= htmlspecialchars($cmd['adresse_livraison']) ?></small>
                         </div>
                         <span class="fw-bold" style="color:var(--pink-dark);font-size:1.1rem;">
-                            <?= number_format($cmd['total'], 2, ',', ' ') ?> €
+                            <?= number_format($cmd['total'], 2, ',', ' ') ?> dt
                         </span>
                     </div>
                 </div>

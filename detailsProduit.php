@@ -44,7 +44,7 @@ $similaires = $produit->produitsByCategorie($p['categorie']);
                 <?php if (file_exists('images/' . $p['image'])): ?>
                     <img src="images/<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>" class="img-fluid" style="max-height:400px;object-fit:contain;padding:20px;">
                 <?php else: ?>
-                    <div style="font-size:10rem;">💄</div>
+                    <div style="font-size:10rem;"></div>
                 <?php endif; ?>
             </div>
         </div>
@@ -59,7 +59,7 @@ $similaires = $produit->produitsByCategorie($p['categorie']);
             </h1>
             <div class="stars mb-3" style="font-size:1.1rem;">★★★★★ <small class="text-muted ms-2">(128 avis)</small></div>
 
-            <div class="detail-price mb-3"><?= number_format($p['prix'], 2, ',', ' ') ?> €</div>
+            <div class="detail-price mb-3"><?= number_format($p['prix'], 2, ',', ' ') ?> dt</div>
 
             <p class="text-muted mb-4" style="line-height:1.8;">
                 <?= nl2br(htmlspecialchars($p['description'])) ?>
@@ -137,7 +137,7 @@ $similaires = $produit->produitsByCategorie($p['categorie']);
                     <?php if (file_exists('images/' . $sim['image'])): ?>
                         <img src="images/<?= htmlspecialchars($sim['image']) ?>" alt="<?= htmlspecialchars($sim['nom']) ?>">
                     <?php else: ?>
-                        <div class="img-placeholder">💄</div>
+                        <div class="img-placeholder"></div>
                     <?php endif; ?>
                     <div class="product-overlay">
                         <a href="detailsProduit.php?id=<?= $sim['id'] ?>" class="btn btn-light btn-sm rounded-pill">
@@ -150,7 +150,7 @@ $similaires = $produit->produitsByCategorie($p['categorie']);
                 </div>
                 <div class="product-body">
                     <h6 class="product-name"><?= htmlspecialchars($sim['nom']) ?></h6>
-                    <span class="product-price"><?= number_format($sim['prix'], 2, ',', ' ') ?> €</span>
+                    <span class="product-price"><?= number_format($sim['prix'], 2, ',', ' ') ?> dt</span>
                 </div>
             </div>
         </div>

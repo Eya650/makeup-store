@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
     <!-- Sidebar -->
     <div class="admin-sidebar">
         <div class="admin-brand">
-            <div style="font-size:1.8rem;">💄</div>
+            <div style="font-size:1.8rem;"></div>
             <div class="text-white fw-bold" style="font-family:'Playfair Display',serif;">Admin Panel</div>
         </div>
         <nav class="admin-nav nav flex-column mt-2">
@@ -116,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
                             </div>
 
                             <div class="col-md-3">
-                                <label class="form-label fw-semibold">Prix (€) *</label>
+                                <label class="form-label fw-semibold">Prix (dt) *</label>
                                 <input type="number" name="prix" class="form-control"
                                        value="<?= $p['prix'] ?>" step="0.01" min="0" required>
                             </div>
@@ -141,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
                             <?php if (file_exists('../images/' . $p['image'])): ?>
                                 <img src="../images/<?= htmlspecialchars($p['image']) ?>" id="imagePreview" style="max-height:180px;object-fit:contain;padding:10px;">
                             <?php else: ?>
-                                <div id="imagePreview" style="font-size:5rem;">💄</div>
+                                <div id="imagePreview" style="font-size:5rem;"></div>
                             <?php endif; ?>
                         </div>
                         <label class="form-label fw-semibold">Changer la photo</label>

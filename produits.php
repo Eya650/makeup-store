@@ -96,7 +96,7 @@ $produits    = $produit->produitsParPage($debut, $limite, $categorie, $recherche
                             <?php if (file_exists('images/' . $p['image'])): ?>
                                 <img src="images/<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>">
                             <?php else: ?>
-                                <div class="img-placeholder">💄</div>
+                                <div class="img-placeholder"></div>
                             <?php endif; ?>
                             <div class="product-overlay">
                                 <a href="detailsProduit.php?id=<?= $p['id'] ?>" class="btn btn-light btn-sm rounded-pill">
@@ -120,7 +120,7 @@ $produits    = $produit->produitsParPage($debut, $limite, $categorie, $recherche
                             ?>
                             <span class="stock-badge <?= $stockClass ?> mb-2"><?= $stockTxt ?></span>
                             <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
-                                <span class="product-price"><?= number_format($p['prix'], 2, ',', ' ') ?> €</span>
+                                <span class="product-price"><?= number_format($p['prix'], 2, ',', ' ') ?> dt</span>
                                 <?php if ($p['stock'] > 0): ?>
                                 <a href="panier.php?action=ajouter&id=<?= $p['id'] ?>" class="btn btn-pink btn-sm px-3">
                                     <i class="bi bi-bag-plus"></i>

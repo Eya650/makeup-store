@@ -90,13 +90,13 @@ $total  = totalPanier();
                                         <?php if (file_exists('images/' . $item['image'])): ?>
                                             <img src="images/<?= htmlspecialchars($item['image']) ?>" alt="" style="width:100%;height:100%;object-fit:cover;">
                                         <?php else: ?>
-                                            <span style="font-size:2rem;">💄</span>
+                                            <span style="font-size:2rem;"></span>
                                         <?php endif; ?>
                                     </div>
                                     <span class="fw-semibold"><?= htmlspecialchars($item['nom']) ?></span>
                                 </div>
                             </td>
-                            <td class="text-center fw-semibold"><?= number_format($item['prix'], 2, ',', ' ') ?> €</td>
+                            <td class="text-center fw-semibold"><?= number_format($item['prix'], 2, ',', ' ') ?> dt</td>
                             <td class="text-center">
                                 <form action="panier.php?action=modifier&id=<?= $item['id'] ?>" method="POST" class="d-flex justify-content-center">
                                     <div class="input-group" style="width:110px;">
@@ -109,7 +109,7 @@ $total  = totalPanier();
                                 </form>
                             </td>
                             <td class="text-center fw-bold" style="color:var(--pink-dark);">
-                                <?= number_format($item['prix'] * $item['quantite'], 2, ',', ' ') ?> €
+                                <?= number_format($item['prix'] * $item['quantite'], 2, ',', ' ') ?> dt
                             </td>
                             <td class="text-center">
                                 <a href="panier.php?action=supprimer&id=<?= $item['id'] ?>"
@@ -142,22 +142,22 @@ $total  = totalPanier();
                 </h5>
                 <div class="d-flex justify-content-between mb-2 text-muted">
                     <span>Sous-total</span>
-                    <span><?= number_format($total, 2, ',', ' ') ?> €</span>
+                    <span><?= number_format($total, 2, ',', ' ') ?> dt</span>
                 </div>
                 <div class="d-flex justify-content-between mb-2 text-muted">
                     <span>Livraison</span>
-                    <span class="text-success"><?= $total >= 50 ? 'Gratuite' : '4,99 €' ?></span>
+                    <span class="text-success"><?= $total >= 50 ? 'Gratuite' : '4,99 dt' ?></span>
                 </div>
                 <hr>
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <span class="fw-bold fs-5">Total</span>
                     <span class="cart-total">
-                        <?= number_format($total >= 50 ? $total : $total + 4.99, 2, ',', ' ') ?> €
+                        <?= number_format($total >= 50 ? $total : $total + 4.99, 2, ',', ' ') ?> dt
                     </span>
                 </div>
                 <?php if ($total < 50): ?>
                 <div class="alert alert-info mb-3 py-2 small">
-                    <i class="bi bi-truck me-1"></i>Plus que <strong><?= number_format(50 - $total, 2, ',', ' ') ?> €</strong> pour la livraison gratuite !
+                    <i class="bi bi-truck me-1"></i>Plus que <strong><?= number_format(50 - $total, 2, ',', ' ') ?> dt</strong> pour la livraison gratuite !
                 </div>
                 <?php endif; ?>
                 <?php if (estConnecte()): ?>

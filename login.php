@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
 
                 <!-- Logo -->
                 <div class="text-center mb-4">
-                    <div style="font-size:3.5rem;">💄</div>
+                    <div style="font-size:3.5rem;"></div>
                     <h2 style="font-family:'Playfair Display',serif;color:#c2185b;">Make-Up Store</h2>
                     <p class="text-muted">Connexion à votre compte</p>
                 </div>
@@ -106,13 +106,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
                         <a href="register.php" class="text-pink fw-semibold">Créer un compte</a>
                     </p>
 
-                    <!-- Infos de démo -->
-                    <div class="mt-4 p-3 bg-pink-pale rounded-3 small">
-                        <strong>🔑 Comptes de démo :</strong><br>
-                        Admin : <code>admin@makeup-store.com</code><br>
-                        User  : <code>sophie@email.com</code><br>
-                        Mot de passe : <code>password</code>
-                    </div>
                 </div>
             </div>
         </div>

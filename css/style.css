@@ -658,6 +658,59 @@ a { text-decoration: none; }
     .search-input:focus { width: 180px; }
 }
 
+/* ── Hero Image ──────────────────────────────────────────── */
+.hero-img-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.hero-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 10% 40% 55% 45% / 50% 60% 40% 50%;
+    background: linear-gradient(135deg, rgba(240,98,146,0.25), rgba(194,24,91,0.15));
+    z-index: 0;
+    animation: morphBlob 6s ease-in-out infinite;
+}
+
+.hero-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(194,24,91,0.18), transparent 70%);
+    z-index: 0;
+}
+
+.hero-model-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 50% 50% 48% 52% / 46% 46% 54% 54%;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+    box-shadow:
+        0 20px 60px rgba(194, 24, 91, 0.22),
+        0 6px 20px rgba(0,0,0,0.12);
+    border: 5px solid rgba(255,255,255,0.8);
+    transition: transform 0.4s ease;
+}
+
+.hero-model-img:hover {
+    transform: scale(1.02) translateY(-4px);
+}
+
+@keyframes morphBlob {
+    0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+    33%       { border-radius: 45% 55% 40% 60% / 60% 40% 60% 40%; }
+    66%       { border-radius: 55% 45% 65% 35% / 40% 55% 45% 60%; }
+}
+
 /* ── Animation ───────────────────────────────────────────── */
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
